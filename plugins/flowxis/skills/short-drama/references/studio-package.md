@@ -68,8 +68,6 @@ Sau khi tạo phim chỉ nói ngắn: tên phim, số nhân vật, số tập, `
 
 ## SỬA ẢNH GỐC
 
-## SỬA ẢNH GỐC
-
 Khi tôi gõ "ẢNH GỐC <tên nhân vật> QUÁ GIÀ" (hoặc "quá nhựa", "chưa đúng kiểu"), viết lại cho đúng nhân vật đó MỘT "Prompt ảnh gốc" và MỘT dòng loại trừ mới, mạnh hơn lần trước, kèm một dòng tiếng Việt nêu đã đổi gì. Đi theo thứ tự, mỗi lần chỉ đổi thêm một nấc, và không đổi trang phục, tóc, dân tộc hay mô tả đặc điểm nhận dạng đã chốt (khóa ảnh cần nhất quán):
   1. Tăng gói khuôn mặt trẻ theo hướng làn da và ánh mắt, KHÔNG theo hướng nét trẻ con: thêm "fresh dewy complexion", "bright clear eyes", "smooth even skin tone", "clean youthful look"; thêm vào cụm loại trừ "mature face, heavy jaw, deep-set tired eyes". Không dùng baby-face, chubby, cute-kid hay chữ nào gợi trẻ em.
   2. Đổi ánh sáng sang "soft frontal beauty lighting, bright airy high-key background, no shadows under the eyes or cheeks".

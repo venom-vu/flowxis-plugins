@@ -20,9 +20,9 @@ Không thấy tool `list_films`: MCP `flowxis` chưa kết nối hoặc chưa đ
 - **Render xong chưa?** `get_episode(episode_id)`: `state` của từng cảnh (`draft`, `rendering`, `review`, `approved`, `failed`) và `active_task`. Không gọi `render_scene` để kiểm. Còn `rendering` thì nói người dùng quay lại sau vài phút; không gọi liên tục. Một tác vụ cụ thể: `get_task(task_id)`.
 - **Xem kết quả.** Cảnh `review` hoặc `approved` có `result.url` (link mới mỗi lần đọc, có hạn); hoặc đưa `web_url` của tập để xem trên trang Flowxis. Người dùng có thể phải đăng nhập trang web.
 - **Duyệt.** Người dùng đã xem và ưng: `approve_scene(scene_id)`. Đổi ý: `unapprove_scene(scene_id)`.
-- **Cảnh lỗi.** `state=failed` đã được hoàn 100%. Nói lý do (`reason_code` trong `active_task`) nếu có. Không render lại khi chưa hỏi; muốn render lại thì báo giá bằng `preview_scene_render(scene_id)` và xin đồng ý.
+- **Cảnh lỗi.** `state=failed` đã được hoàn 100%. Nói lý do (`reason_code` trong `active_task`) nếu có. Không render lại khi chưa hỏi; muốn render lại thì kiểm `can_render_film` như mục dưới, báo giá bằng `preview_scene_render(scene_id)` và xin đồng ý.
 - **Số dư.** `get_balance()`: `balance_credits`, `held_credits`, `max_active_tasks`. Không gợi ý mua thêm hay nâng gói.
-- **Render tiếp các cảnh còn lại.** `get_episode(episode_id)` cho `render_estimate` và cảnh bị chặn (`render_blocked_reason`); xin đồng ý một lần rồi làm như bước 7 và 8 của skill short-drama.
+- **Render tiếp các cảnh còn lại.** Lời duyệt ở cuộc trò chuyện trước không còn hiệu lực: luôn báo giá và xin đồng ý lại. Trước khi báo giá, `get_balance()`: `can_render_film=false` thì nói tài khoản này chưa render phim được (vẫn viết kịch bản và tạo ảnh nhân vật được), không nhắc gói hay nâng hạng, không gửi link. Rồi `get_episode(episode_id)` cho `render_estimate` và cảnh bị chặn (`render_blocked_reason`); xin đồng ý một lần rồi làm như bước 7 và 8 của skill short-drama (mỗi lần một cảnh, dừng lượt khi cảnh đang render).
 
 ## Viết tiếp tập sau ở cuộc trò chuyện mới
 

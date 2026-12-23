@@ -23,15 +23,21 @@ Mọi tool khác (đọc, nhập phim, sửa kịch bản, khóa ảnh, tải �
 - Hỏi MỘT lần cho cả phạm vi đó; không hỏi lại từng cảnh trong phạm vi đã duyệt. Vượt tổng đã duyệt (giá đổi, thêm cảnh) thì hỏi lại.
 - Chỉ coi là đồng ý khi người dùng nói rõ có cho đúng phạm vi và giá vừa báo. Chọn phương án trong form, gõ "ok" ở bảng nháp, hay "chốt" ý tưởng KHÔNG phải là đồng ý tiêu credit.
 - "Cứ làm đi", "render hết đi" chỉ có hiệu lực trong phạm vi và giá đã báo ngay trước đó.
+- Lời duyệt chỉ có hiệu lực trong cuộc trò chuyện này. Ở cuộc trò chuyện mới (skill continue-film), báo giá và xin duyệt lại dù người dùng từng đồng ý trước đó.
 - Lần đầu với một phim, gợi ý render một cảnh để thử chất lượng trước khi render cả tập.
 - Ảnh nhân vật: người dùng chọn model; báo giá mỗi lần tạo, nhân với số nhân vật nếu hỏi cho cả phim một lần.
 
 ## Trong khi làm
 
-- Render từng cảnh một. Cảnh trước xong (hoặc lỗi) thì bắt đầu cảnh kế trong phạm vi đã duyệt mà không cần hỏi lại, miễn giá không đổi và tổng chưa vượt.
+Mỗi cảnh render mất vài phút tới khoảng 20 phút, và bạn không ngồi chờ được. Phạm vi nhiều cảnh vì thế đi qua nhiều lượt:
+
+1. Gọi `render_scene` cho MỘT cảnh, báo người dùng đã bắt đầu (cảnh nào, `charged_credits`, còn bao nhiêu cảnh trong phạm vi đã duyệt), rồi **dừng lượt**. Nói họ quay lại sau vài phút hoặc hỏi "cảnh xong chưa". Không gọi `get_episode` hay `get_task` dồn dập để chờ.
+2. Khi người dùng quay lại hoặc hỏi, đọc `get_episode(episode_id)`. Cảnh trước còn `rendering` thì nói vậy và dừng lượt, không bắt đầu cảnh kế.
+3. Cảnh trước đã xong (`review`) hoặc lỗi (`failed`, đã hoàn): báo kết quả, rồi với cảnh kế trong phạm vi đã duyệt gọi lại `preview_scene_render(scene_id)`. Giá bằng đúng giá đã báo và tổng chưa vượt thì `render_scene` mà không hỏi lại; giá khác thì báo giá mới và xin đồng ý lại. Rồi lại dừng lượt như bước 1.
+4. Luôn chỉ một cảnh đang render, kể cả khi `get_balance()` cho `max_active_tasks` lớn hơn 1. Không render song song nhiều cảnh trong cùng phạm vi.
+
 - `PRICE_CHANGED`: dừng, báo giá mới, xin đồng ý lại.
-- `TASK_LIMIT`: chờ tác vụ đang chạy xong rồi làm tiếp, không đổi phạm vi.
-- Không gọi `get_episode` hay `get_task` dồn dập; render mất vài phút tới khoảng 20 phút.
+- `TASK_LIMIT`: còn tác vụ khác đang chạy; nói người dùng và dừng lượt, không đổi phạm vi.
 
 ## Thiếu credit
 

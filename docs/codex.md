@@ -1,6 +1,6 @@
 # Cài Flowxis trong Codex
 
-Tài liệu này viết cho Codex (agent) đọc và tự làm. Người dùng chỉ phải làm một việc: đăng nhập Flowxis và bấm **Cho phép** trên trình duyệt.
+Tài liệu này viết cho Codex (agent) đọc và tự làm. Người dùng chỉ phải làm hai việc: đăng nhập Flowxis và bấm **Cho phép** trên trình duyệt, rồi khởi động lại Codex khi cài xong.
 
 ## Codex làm
 
@@ -28,8 +28,10 @@ Khi lệnh 3 mở trình duyệt, nói người dùng:
 
 ## Sau khi cài
 
-- Khởi động lại Codex và mở một tác vụ mới để nạp skill và MCP mới.
-- Kiểm bằng một yêu cầu chỉ đọc, miễn phí: "Liệt kê phim Flowxis của tôi" (gọi `list_films`). Không render gì chỉ để thử cài đặt.
+Codex chỉ nạp skill và MCP mới khi khởi động lại, ở tác vụ mới. Bạn (agent) không tự khởi động lại Codex hay mở tác vụ mới được; việc đó là của người dùng.
+
+- Khi lệnh 3 xong và hai lệnh kiểm ở trên đạt, báo người dùng: "Đã cài plugin Flowxis và đăng nhập. Hãy khởi động lại Codex, mở tác vụ mới rồi hỏi: Liệt kê phim Flowxis của tôi." Dừng ở đó. Không nói là đã cài xong hoàn toàn, không thử gọi tool Flowxis trong tác vụ hiện tại.
+- Ở tác vụ mới, câu đó gọi `list_films`: chỉ đọc, miễn phí. Gọi được là cài xong. Không render gì chỉ để thử cài đặt.
 - Thu hồi quyền bất cứ lúc nào ở https://flowxis.app/connect.
 
 ## Khi lỗi
@@ -40,5 +42,3 @@ Khi lệnh 3 mở trình duyệt, nói người dùng:
 | `codex mcp login` báo 404 hoặc không tìm thấy máy chủ OAuth | Máy chủ MCP Flowxis chưa bật; dừng và báo đúng thông báo lỗi |
 | Trình duyệt báo `MCP_NOT_ENABLED_FOR_ACCOUNT` | Tài khoản chưa được mở MCP; báo người dùng liên hệ Flowxis |
 | Tool trả `MCP_SCOPE_MISSING` | Chạy lại `codex mcp login flowxis` và bấm Cho phép đủ quyền |
-
-Không báo cài thành công khi chưa gọi được `list_films` trong tác vụ mới.

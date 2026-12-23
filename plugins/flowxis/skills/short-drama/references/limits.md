@@ -37,11 +37,11 @@
 | Mục | Trần Studio | Hằng số | Mức skill dùng |
 |---|---|---|---|
 | Số giây ít nhất của một cảnh | 10 | `STUDIO_VIDEO_MIN_SECONDS` | 10 |
-| Số giây nhiều nhất của một cảnh | 25 | `STUDIO_VIDEO_MAX_SECONDS` | 15 |
+| Số giây nhiều nhất của một cảnh | 25 | `STUDIO_VIDEO_MAX_SECONDS` | 25 (ưu tiên 10–15) |
 | Số giây ít nhất của một tập | 10 | `STUDIO_EPISODE_MIN_SECONDS` | - |
 | Số giây nhiều nhất của một tập | 90 | `STUDIO_EPISODE_MAX_SECONDS` | 90 |
 | Giá render mặc định (credit mỗi giây) | 18 | `STUDIO_CREDITS_PER_SECOND` | - |
 
-Cảnh dài hơn 15 giây chỉ dùng khi thật cần (cảnh cảm xúc, một đoạn đối thoại liền ở cùng nơi). Giá thật luôn lấy từ tool vì server có thể chỉnh; con số 18 chỉ để ước lượng sơ bộ khi lên kế hoạch.
+Cảnh nên dài 10 đến 15 giây; 16 đến 25 giây chỉ dùng khi thật cần (cảnh cảm xúc, một đoạn đối thoại liền ở cùng nơi), như [episode-script.md](episode-script.md). Giá thật luôn lấy từ tool vì server có thể chỉnh; con số 18 chỉ để ước lượng sơ bộ khi lên kế hoạch.
 
 Khung hình của phim: `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `9:16`, `16:9`, `21:9` (mặc định `9:16`). Khung ảnh nhân vật: `2:3` (mặc định), `3:4`, `4:5`, `9:16`. Ngôn ngữ thoại: `vi`, `zh`, `en`, `none`.

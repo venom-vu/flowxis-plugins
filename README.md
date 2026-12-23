@@ -11,19 +11,24 @@ Plugin chính thức của [Flowxis](https://flowxis.app) cho Codex, Claude và 
 | Nền tảng | Cách cài | Hướng dẫn |
 |---|---|---|
 | Codex | `codex plugin marketplace add https://github.com/venom-vu/flowxis-plugins --ref main`, `codex plugin add flowxis@flowxis`, `codex mcp login flowxis` | [docs/codex.md](docs/codex.md) |
-| Claude Code | `claude plugin marketplace add https://github.com/venom-vu/flowxis-plugins`, `claude plugin install flowxis@flowxis`, rồi `/mcp` để đăng nhập | [docs/claude.md](docs/claude.md) |
+| Claude Code | `claude plugin marketplace add https://github.com/venom-vu/flowxis-plugins --scope user --sparse .claude-plugin plugins`, `claude plugin install flowxis@flowxis --scope user`, rồi `/mcp` để đăng nhập | [docs/claude.md](docs/claude.md) |
 | Claude Desktop, Cowork | Tải file `.plugin` ở GitHub Release (sắp có) hoặc thêm custom connector bằng URL | [docs/claude-desktop.md](docs/claude-desktop.md) |
 | claude.ai | Thêm custom connector bằng URL `https://api.flowxis.app/mcp` | [docs/claude.md](docs/claude.md) |
 | ChatGPT | Custom connector ở chế độ nhà phát triển | [docs/chatgpt.md](docs/chatgpt.md) |
-| Người phát triển | Máy chủ chạy cục bộ `http://localhost:8000/mcp` | [docs/local-dev.md](docs/local-dev.md) |
 
 ### Cài Codex bằng một câu lệnh
 
 Dán vào Codex:
 
 ```text
-Đọc https://raw.githubusercontent.com/venom-vu/flowxis-plugins/main/docs/codex.md và làm theo để cài plugin Flowxis. Chờ tôi đăng nhập và bấm Cho phép trên trình duyệt, rồi kiểm lại bằng một yêu cầu chỉ đọc trong tác vụ mới.
+Đọc https://raw.githubusercontent.com/venom-vu/flowxis-plugins/main/docs/codex.md và làm theo để cài plugin Flowxis. Chờ tôi đăng nhập và bấm Cho phép trên trình duyệt. Xong thì nhắc tôi khởi động lại Codex và thử trong tác vụ mới; không làm việc tốn credit.
 ```
+
+Codex không tự khởi động lại được: sau khi cài và đăng nhập, bạn khởi động lại Codex, mở tác vụ mới rồi hỏi "Liệt kê phim Flowxis của tôi".
+
+### Dùng máy chủ MCP khác
+
+Plugin luôn trỏ tới `https://api.flowxis.app/mcp`. Muốn dùng một máy chủ Flowxis khác (ví dụ bản thử nghiệm), thêm một máy chủ MCP riêng bằng URL của nó trong ứng dụng AI, ví dụ `claude mcp add --transport http flowxis-dev <URL>`. Skill chỉ dựa vào tên tool nên dùng được với cả hai.
 
 ## Có gì trong plugin
 
@@ -45,7 +50,7 @@ Official Flowxis plugin for Codex, Claude and other MCP clients. It brings **Flo
 | Platform | Install |
 |---|---|
 | Codex | `codex plugin marketplace add https://github.com/venom-vu/flowxis-plugins --ref main`, then `codex plugin add flowxis@flowxis` and `codex mcp login flowxis` ([docs/codex.md](docs/codex.md)) |
-| Claude Code | `claude plugin marketplace add https://github.com/venom-vu/flowxis-plugins`, then `claude plugin install flowxis@flowxis` and sign in with `/mcp` ([docs/claude.md](docs/claude.md)) |
+| Claude Code | `claude plugin marketplace add https://github.com/venom-vu/flowxis-plugins --scope user --sparse .claude-plugin plugins`, then `claude plugin install flowxis@flowxis --scope user` and sign in with `/mcp` ([docs/claude.md](docs/claude.md)) |
 | Claude Desktop, Cowork | `.plugin` file from GitHub Releases (coming soon) or a custom connector by URL ([docs/claude-desktop.md](docs/claude-desktop.md)) |
 | claude.ai, ChatGPT | Custom connector with `https://api.flowxis.app/mcp` ([docs/claude.md](docs/claude.md), [docs/chatgpt.md](docs/chatgpt.md)) |
 
