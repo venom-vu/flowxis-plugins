@@ -1,0 +1,6 @@
+{
+  "flowxis": {
+    "type": "http",
+    "url": "https://api.flowxis.app/mcp"
+  }
+}

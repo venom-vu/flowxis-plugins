@@ -1,0 +1,34 @@
+{
+  "name": "flowxis",
+  "version": "0.1.0",
+  "description": "Make multi-episode vertical short dramas with Flowxis Film Studio: plan the story, write episode scripts, create character images, quote the price, then render scenes with Flowxis credits.",
+  "author": {
+    "name": "Flowxis",
+    "url": "https://flowxis.app"
+  },
+  "homepage": "https://flowxis.app",
+  "repository": "https://github.com/venom-vu/flowxis-plugins",
+  "license": "MIT",
+  "keywords": ["flowxis", "film-studio", "short-drama", "vertical-drama", "video", "mcp", "phim-ngan"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Flowxis",
+    "shortDescription": "Làm phim ngắn nhiều tập",
+    "longDescription": "Kể ý tưởng, Flowxis cùng bạn lên kịch bản phim ngắn dọc nhiều tập theo từng bước: thể loại, nhân vật, quan hệ, dàn ý các tập. Sau khi bạn chốt, Flowxis tạo phim trong Film Studio, tạo và khóa ảnh nhân vật, viết kịch bản từng tập theo cảnh, báo giá credit trước khi render và chỉ render khi bạn đồng ý. Xem từng cảnh trên trang Flowxis rồi duyệt bản ưng ý. Cảnh lỗi được hoàn 100% credit.",
+    "developerName": "Flowxis",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Làm cho tôi một phim ngắn dọc 3 tập về một cô thư ký trả thù tổng tài. Hỏi tôi từng bước.",
+      "AI chọn hết: làm phim ngắn 1 tập khoảng 60 giây, báo giá trước khi render.",
+      "Mở lại phim Flowxis gần nhất của tôi và viết kịch bản tập tiếp theo."
+    ],
+    "brandColor": "#0F172A",
+    "websiteURL": "https://flowxis.app",
+    "privacyPolicyURL": "https://flowxis.app/privacy",
+    "termsOfServiceURL": "https://flowxis.app/terms",
+    "composerIcon": "./assets/flowxis-composer-icon.png",
+    "logo": "./assets/flowxis-icon.png"
+  },
+  "mcpServers": "./.mcp.json"
+}

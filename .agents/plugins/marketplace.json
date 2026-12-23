@@ -1,0 +1,20 @@
+{
+  "name": "flowxis",
+  "interface": {
+    "displayName": "Flowxis"
+  },
+  "plugins": [
+    {
+      "name": "flowxis",
+      "source": {
+        "source": "local",
+        "path": "./plugins/flowxis"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

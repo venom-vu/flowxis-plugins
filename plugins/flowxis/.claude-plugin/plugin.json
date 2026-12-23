@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "flowxis",
+  "displayName": "Flowxis",
+  "version": "0.1.0",
+  "description": "Make multi-episode vertical short dramas with Flowxis Film Studio: plan the story, write episode scripts, create character images, quote the price, then render scenes with Flowxis credits.",
+  "author": {
+    "name": "Flowxis",
+    "url": "https://flowxis.app"
+  },
+  "homepage": "https://flowxis.app",
+  "repository": "https://github.com/venom-vu/flowxis-plugins",
+  "license": "MIT",
+  "keywords": [
+    "flowxis",
+    "film-studio",
+    "short-drama",
+    "vertical-drama",
+    "video",
+    "mcp",
+    "phim-ngan"
+  ],
+  "icon": "./assets/flowxis-icon.png",
+  "privacyPolicyUrl": "https://flowxis.app/privacy",
+  "termsOfServiceUrl": "https://flowxis.app/terms",
+  "mcpServers": "./.mcp.claude.json"
+}

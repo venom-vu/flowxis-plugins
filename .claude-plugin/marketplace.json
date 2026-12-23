@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "flowxis",
+  "description": "Plugin chính thức của Flowxis: làm phim ngắn nhiều tập với Flowxis Film Studio.",
+  "owner": {
+    "name": "Flowxis",
+    "url": "https://flowxis.app"
+  },
+  "plugins": [
+    {
+      "name": "flowxis",
+      "description": "Làm phim ngắn dọc nhiều tập với Flowxis Film Studio: lên ý tưởng, viết kịch bản, tạo ảnh nhân vật, báo giá rồi render từng cảnh bằng credit Flowxis.",
+      "author": {
+        "name": "Flowxis"
+      },
+      "category": "productivity",
+      "source": "./plugins/flowxis",
+      "homepage": "https://flowxis.app"
+    }
+  ]
+}
